@@ -35,7 +35,7 @@
     const SUPABASE_URL = 'https://spjbwcwzvjstnakenhqw.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_nD0TrVEQUTL5iS3Ld3mUWQ_m5snodFb';
     
-    const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     document.getElementById('jobForm').addEventListener('submit', async (e) => {
         e.preventDefault();
