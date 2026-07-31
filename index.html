@@ -1,27 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Recruiter CoPilot</title>
-<style>
-body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f7f6; color: #333; }
-header { background-color: #004085; color: white; padding: 20px; text-align: center; }
-.container { max-width: 800px; margin: 30px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-h1 { margin-top: 0; }
-p { line-height: 1.6; color: #666; }
-.btn { display: inline-block; background-color: #0056b3; color: white; padding: 10px 20px; text-decoration: none; border-radius: 4px; margin-top: 20px; }
-.btn:hover { background-color: #004085; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job - Recruiter CoPilot</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f7f6; }
+        .container { max-width: 500px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin: auto; }
+        input, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; width: 100%; }
+        button:hover { background-color: #0056b3; }
+    </style>
 </head>
 <body>
-<header>
-<h1>Recruiter CoPilot</h1>
-</header>
+
 <div class="container">
-<h1>Welcome to your AI Recruiter Assistant</h1>
-<p>Streamline your hiring process with smart resume parsing, automated candidate matching, and instant job description generation.</p>
-<a href="#" class="btn">Get Started</a>
+    <h2>Post a New Job</h2>
+    <form id="jobForm">
+        <label for="title">Job Title</label>
+        <input type="text" id="title" required>
+
+        <label for="description">Job Description</label>
+        <textarea id="description" rows="4" required></textarea>
+
+        <label for="location">Location</label>
+        <input type="text" id="location" required>
+
+        <button type="submit">Submit Job</button>
+    </form>
 </div>
+
+<script>
+    const SUPABASE_URL = 'https://spjbwcwzvjstnakenhqw.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    
+    const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    document.getElementById('jobForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const title = document.getElementById('title').value;
+        const description = document.getElementById('description').value;
+        const location = document.getElementById('location').value;
+
+        const { data, error } = await supabase
+            .from('job_descriptions')
+            .insert([
+                { job_title: title, job_description: description, location: location }
+            ]);
+
+        if (error) {
+            console.error('Error inserting data:', error);
+            alert('Error posting job.');
+        } else {
+            alert('Job posted successfully!');
+            document.getElementById('jobForm').reset();
+        }
+    });
+</script>
+
 </body>
 </html>
